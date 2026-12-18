@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import initialization from './../../firebase/firebaseInitialize';
 import useAuth from '../../Hooks/useAuth';
 import { useNavigate, useLocation } from 'react-router-dom';
+import GoogleButton from './../GoogleButton/GoogleButton';
 
 initialization();
 const Register = () => {
     // Get Firebase settings  from custom hook
-    const { createUser, setUserFullName, error, setError } = useAuth();
+    const { createUser, setUserFullName, signInGoogle, error, setError } = useAuth();
     const [userName, setUserName] = useState();
     const [email, setEmail] = useState();
     const [pass, setPass] = useState();
@@ -22,6 +23,16 @@ const Register = () => {
             setEmail(e.target.value)
         else
             setPass(e.target.value)
+    }
+
+    // Google POP up login 
+    const handleGoogleLogin = () => {
+        signInGoogle()
+            .then(() => {
+                setError('');
+                history(redirect_uri);
+            })
+            .catch(error => setError(error.message))
     }
 
     const handleRegistrationForm = (e) => {
@@ -59,6 +70,7 @@ const Register = () => {
                     </div>
                     <button type="submit" className="btn btn-primary">Submit</button>
                 </form>
+                <GoogleButton onClick={handleGoogleLogin}></GoogleButton>
 
                 {/* Demo Account Info */}
                 <div className="card mx-auto mt-4 p-3 text-center" style={{ maxWidth: '450px' }}>

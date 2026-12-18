@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import useAuth from './../../Hooks/useAuth';
+import GoogleButton from './../GoogleButton/GoogleButton';
 
 const Login = () => {
     // Retrieved firebase methos, state from custom hook
@@ -70,7 +71,7 @@ const Login = () => {
                     </div>
                     <button type="submit" className="btn btn-primary">Login</button>
                 </form>
-                <button onClick={handleGoogleLogin} className="d-block mx-auto mt-3 btn btn-primary">Google Login</button>
+                <GoogleButton onClick={handleGoogleLogin}></GoogleButton>
 
                 {/* Demo Account Info */}
                 <div className="card mx-auto mt-4 p-3 text-center" style={{ maxWidth: '450px' }}>
