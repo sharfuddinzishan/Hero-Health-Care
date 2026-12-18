@@ -11,10 +11,10 @@ const Footer = () => {
                         <div className="row">
                             <div className="col-md-12 col-sm-12 col-xs-12">
                                 <div className="text-center mt-5">
-                                    <i className="bx bxs-phone bx-lg bx-tada mb-3"></i>
-                                    <span className="d-block fw-bold fs-4 lh-lg">if you are experiencing chest pain, shortness of
+                                    <i className="bx bxs-phone bx-lg bx-tada mb-3 text-light"></i>
+                                    <span className="d-block fw-bold fs-4 lh-lg text-light">if you are experiencing chest pain, shortness of
                                         breath or a life-threatening emergency, please call</span>
-                                    <span className="d-block fw-bold display-3 lh-lg">9-1-1</span>
+                                    <span className="d-block fw-bold display-3 lh-lg text-light">9-1-1</span>
                                     <hr />
                                 </div>
                             </div>
@@ -108,10 +108,10 @@ const Footer = () => {
                                     </li>
                                 </ul>
                                 <div className="d-flex justify-content-around align-items-center mt-5">
-                                    <a href="https://www.facebook.com/hhcare" target="_blank" rel="noreferrer" className="" title="Facebook">
+                                    <a href="https://www.facebook.com/hhcare" target="_blank" rel="noreferrer" className="text-light" title="Facebook">
                                         <i className='bx bxl-facebook-circle bx-lg'></i>
                                     </a>
-                                    <a href="https://twitter.com/hhcare" target="_blank" rel="noreferrer" className="" title="Twitter">
+                                    <a href="https://twitter.com/hhcare" target="_blank" rel="noreferrer" className="text-light" title="Twitter">
                                         <i className='bx bxl-twitter bx-lg'></i>
                                     </a>
                                     <a href="https://www.linkedin.com/company/hhcare" target="_blank" rel="noreferrer" className=""
@@ -129,7 +129,7 @@ const Footer = () => {
                     <hr style={{ borderTop: '1px solid transparent' }} />
                     <div className="container">
                         <div className="d-md-flex justify-content-md-between align-items-center">
-                            <div className="d-flex align-items-center fs-6">
+                            <div className="d-flex align-items-center fs-6 text-light">
                                 <i className='bx bxs-copyright bx-tada'></i>
                                 <small>Copyright 2021. All Rights Reserved</small>
                             </div>

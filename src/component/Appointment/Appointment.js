@@ -35,12 +35,11 @@ const Appointment = () => {
         message: ''
     });
     const [errors, setErrors] = useState({});
-    const [success, setSuccess] = useState('');
+    const [successAppointment, setSuccessAppointment] = useState(null);
 
     const handleInput = e => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
         setErrors({ ...errors, [e.target.name]: '' });
-        setSuccess('');
     }
 
     // Form check kore appointment save hobe
@@ -67,7 +66,7 @@ const Appointment = () => {
         const saved = JSON.parse(localStorage.getItem('hhcAppointments') || '[]');
         saved.push(appointment);
         localStorage.setItem('hhcAppointments', JSON.stringify(saved));
-        setSuccess('Appointment request successful! We will contact you soon to confirm.');
+        setSuccessAppointment(appointment);
         setFormData({ name: '', email: '', phone: '', country: 'Bangladesh', department: '', date: '', message: '' });
     }
 
@@ -81,7 +80,24 @@ const Appointment = () => {
             <section className="appointment-section p-5">
                 <div className="container">
                     <h2 className="section-title lh-1 fs-1 pb-3 fw-normal text-center">Make an <b>Appointment</b> To Get Service</h2>
-                    {success && <div className="alert alert-success text-center" role="alert">{success}</div>}
+                    {/* Appointment success popup */}
+                    {successAppointment &&
+                        <div className="modal fade show d-block" tabIndex="-1" role="dialog"
+                            style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}
+                            onClick={() => setSuccessAppointment(null)}>
+                            <div className="modal-dialog modal-dialog-centered" onClick={e => e.stopPropagation()}>
+                                <div className="modal-content text-center p-4">
+                                    <i className="bx bxs-check-circle text-success" style={{ fontSize: '64px' }}></i>
+                                    <h3 className="mt-3">Appointment Successful!</h3>
+                                    <p>Thank you, <b>{successAppointment.name}</b>. Your appointment request for
+                                        <b> {successAppointment.department}</b> on
+                                        <b> {new Date(successAppointment.date).toLocaleString()}</b> has been received.
+                                        We will contact you soon to confirm.</p>
+                                    <button type="button" className="btn btn-success btn-lg mx-auto px-5"
+                                        onClick={() => setSuccessAppointment(null)}>OK</button>
+                                </div>
+                            </div>
+                        </div>}
                     <form onSubmit={handleAppointment} noValidate>
                         <div className="row">
                             <div className="col-12 col-md-4 form-group">
