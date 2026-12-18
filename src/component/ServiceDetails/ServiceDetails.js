@@ -1,7 +1,7 @@
 import React from 'react';
 import { useServicesDetails } from '../../Hooks/useServicesDetails';
 import './ServiceDetails.css'
-import { useParams } from 'react-router';
+import { useParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 
 const ServiceDetails = () => {

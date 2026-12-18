@@ -1,8 +1,9 @@
-export const firebaseConfig = {
-    apiKey: "AIzaSyA98L4NKMFqdU84bvCon-QDf_pEmDdErIw",
-    authDomain: "hero-health-care-hhc.firebaseapp.com",
-    projectId: "hero-health-care-hhc",
-    storageBucket: "hero-health-care-hhc.appspot.com",
-    messagingSenderId: "548756336559",
-    appId: "1:548756336559:web:ca72316bb1d5976626895a"
+const firebaseConfig = {
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+    appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
+export default firebaseConfig

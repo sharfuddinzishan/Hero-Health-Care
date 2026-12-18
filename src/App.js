@@ -1,5 +1,5 @@
 import './App.css';
-import { BrowserRouter, Route, Switch } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Header from './component/Header/Header';
 import NotFound from './component/NotFound/NotFound';
 import Footer from './component/Footer/Footer';
@@ -23,47 +23,21 @@ function App() {
       <AuthProvider>
         <BrowserRouter>
           <Header></Header>
-          <Switch>
-            <Route exact path="/">
-              <Home></Home>
-            </Route>
-            <Route exact path="/home">
-              <Home></Home>
-            </Route>
-            <Route exact path="/account">
-              <Account></Account>
-            </Route>
-            <Route exact path="/about">
-              <About></About>
-            </Route>
-            <Route exact path="/contact">
-              <Contact></Contact>
-            </Route>
-            <Route path="/login">
-              <Login></Login>
-            </Route>
-            <PrivateRoute path="/doctors">
-              <Doctors></Doctors>
-            </PrivateRoute>
-            <Route path="/faq">
-              <FAQ></FAQ>
-            </Route>
-            <Route path="/register">
-              <Register></Register>
-            </Route>
-            <Route exact path="/services">
-              <Services></Services>
-            </Route>
-            <PrivateRoute path="/services/:serviceID">
-              <ServiceDetails></ServiceDetails>
-            </PrivateRoute>
-            <PrivateRoute path="/appointment">
-              <Appointment></Appointment>
-            </PrivateRoute>
-            <Route path="*">
-              <NotFound></NotFound>
-            </Route>
-          </Switch>
+          <Routes>
+            <Route path="/" element={<Home></Home>} />
+            <Route path="/home" element={<Home></Home>} />
+            <Route path="/account" element={<Account></Account>} />
+            <Route path="/about" element={<About></About>} />
+            <Route path="/contact" element={<Contact></Contact>} />
+            <Route path="/login" element={<Login></Login>} />
+            <Route path="/doctors" element={<PrivateRoute><Doctors></Doctors></PrivateRoute>} />
+            <Route path="/faq" element={<FAQ></FAQ>} />
+            <Route path="/register" element={<Register></Register>} />
+            <Route path="/services" element={<Services></Services>} />
+            <Route path="/services/:serviceID" element={<PrivateRoute><ServiceDetails></ServiceDetails></PrivateRoute>} />
+            <Route path="/appointment" element={<PrivateRoute><Appointment></Appointment></PrivateRoute>} />
+            <Route path="*" element={<NotFound></NotFound>} />
+          </Routes>
           <Footer></Footer>
         </BrowserRouter>
       </AuthProvider>

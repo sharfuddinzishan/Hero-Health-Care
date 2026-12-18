@@ -49,10 +49,10 @@ const Header = () => {
                                         <li className="nav-item">
                                             <NavLink className="nav-link"
                                                 to="/account"
-                                                activeStyle={{
+                                                style={({ isActive }) => isActive ? {
                                                     fontWeight: "bold",
                                                     color: "#636"
-                                                }}>
+                                                } : undefined}>
                                                 User Account
                                             </NavLink>
                                         </li>
@@ -64,20 +64,20 @@ const Header = () => {
                                             <li className="nav-item">
                                                 <NavLink className="nav-link"
                                                     to="/appointment"
-                                                    activeStyle={{
+                                                    style={({ isActive }) => isActive ? {
                                                         fontWeight: "bold",
                                                         color: "#636"
-                                                    }}>
+                                                    } : undefined}>
                                                     Appointment
                                                 </NavLink>
                                             </li>
                                             <li className="nav-item">
                                                 <NavLink onClick={logOut} className="nav-link"
                                                     to="/home"
-                                                    activeStyle={{
+                                                    style={({ isActive }) => isActive ? {
                                                         fontWeight: "bold",
                                                         color: "#636"
-                                                    }}>
+                                                    } : undefined}>
                                                     LogOut
                                                 </NavLink>
                                             </li>
