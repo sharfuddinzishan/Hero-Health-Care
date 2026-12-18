@@ -67,7 +67,7 @@ const Login = () => {
     return (
         <>
             <div className="container p-5">
-                <h1 className="text-center text-light">Login Panel</h1>
+                <h1 className="text-center">Login Panel</h1>
                 {error?.length ? <p className="h6 text-muted">{error}</p> : ''}
                 <form onSubmit={handleLoginForm}>
                     <div className="mb-3">

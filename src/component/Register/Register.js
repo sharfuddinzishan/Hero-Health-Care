@@ -40,7 +40,7 @@ const Register = () => {
     return (
         <>
             <div className="container p-5">
-                <h1 className="text-center text-light">Register Here</h1>
+                <h1 className="text-center">Register Here</h1>
                 {error?.length ? <p className="h6 text-muted">{error}</p> : ''}
                 <form onSubmit={handleRegistrationForm}>
                     <div className="mb-3">
