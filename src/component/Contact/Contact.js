@@ -1,6 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 const Contact = () => {
+    const [sent, setSent] = useState('');
+    const handleContact = e => {
+        e.preventDefault();
+        setSent('Message sent successful! We will reply within 24 hours.');
+        e.target.reset();
+    }
     return (
         <>
             <section className="contact bg-light py-5">
@@ -48,18 +54,19 @@ const Contact = () => {
                             </div>
                         </div>
                         <div className="col-md-6">
-                            <form action="" className="row g-3">
+                            {sent && <div className="alert alert-success" role="alert">{sent}</div>}
+                            <form onSubmit={handleContact} className="row g-3">
                                 <div className="col-md-6">
                                     <label className="form-label col-form-label-sm">Email</label>
-                                    <input type="email" className="form-control form-control-sm" id="inputEmail4" />
+                                    <input type="email" className="form-control form-control-sm" id="inputEmail4" required />
                                 </div>
                                 <div className="col-md-6">
-                                    <label className="form-label col-form-label-sm">Password</label>
-                                    <input type="password" className="form-control form-control-sm" id="inputPassword4" />
+                                    <label className="form-label col-form-label-sm">Name</label>
+                                    <input type="text" className="form-control form-control-sm" id="inputName4" required />
                                 </div>
                                 <div className="col-12">
                                     <label className="form-label col-form-label-sm">Mobile</label>
-                                    <input type="phone" className="form-control form-control-sm" id="inputMobile" />
+                                    <input type="tel" className="form-control form-control-sm" id="inputMobile" />
                                 </div>
                                 <div className="col-12">
                                     <label className="form-label col-form-label-sm">Address</label>
@@ -91,7 +98,7 @@ const Contact = () => {
                                     </div>
                                 </div>
                                 <div className="col-12">
-                                    <button className="my-1 animated zoomIn delay-1s btn btn-lg btn-outline-secondary">
+                                    <button type="submit" className="my-1 animated zoomIn delay-1s btn btn-lg btn-outline-secondary">
                                         Submit
                                     </button>
                                 </div>

@@ -18,7 +18,7 @@ const Treatment = () => {
                 <div className="row row-cols-1 row-cols-md-3 g-4">
                     <div className="col">
                         <div className="card shadow-lg h-100">
-                            <img src="https://www.getmaple.ca/site-content/uploads/2021/02/hometile_bc.jpg"
+                            <img loading="lazy" src="/images/treatment-1.jpg"
                                 className="card-img-top rounded-pill w-75 mx-auto mt-2 img-thumbnail" alt="..." />
                             <div className="card-body">
                                 <h5 className="card-title">Birth control pills</h5>
@@ -29,7 +29,7 @@ const Treatment = () => {
                     </div>
                     <div className="col">
                         <div className="card shadow-lg h-100">
-                            <img src="https://www.getmaple.ca/site-content/uploads/2021/02/hometile_ed.jpg"
+                            <img loading="lazy" src="/images/treatment-2.jpg"
                                 className="card-img-top rounded-pill w-75 mx-auto mt-2 img-thumbnail" alt="..." />
                             <div className="card-body">
                                 <h5 className="card-title">Erectile dysfunction</h5>
@@ -40,7 +40,7 @@ const Treatment = () => {
                     </div>
                     <div className="col">
                         <div className="card shadow-lg h-100">
-                            <img src="https://www.getmaple.ca/site-content/uploads/2021/02/hometile_ac.jpg"
+                            <img loading="lazy" src="/images/treatment-3.jpg"
                                 className="card-img-top rounded-pill w-75 mx-auto mt-2 img-thumbnail" alt="..." />
                             <div className="card-body">
                                 <h5 className="card-title">Acne</h5>

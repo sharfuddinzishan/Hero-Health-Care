@@ -6,6 +6,14 @@ import {
 } from "firebase/auth";
 
 const firebaseApp = initialization();
+
+// Admin email list
+export const adminEmails = ['sharfuddin.ahamed91@gmail.com', 'sharfuddin.zishan@gmail.com', 'admin@herohealthcare.com'];
+// Demo account for easy test login
+const demoUsers = [
+    { email: 'admin@herohealthcare.com', password: '123456', displayName: 'Demo Admin' },
+    { email: 'user@herohealthcare.com', password: '123456', displayName: 'Demo User' }
+];
 const useFirebase = () => {
     const [user, setUser] = useState({});
     const [loading, setLoading] = useState(true)
@@ -47,8 +55,24 @@ const useFirebase = () => {
                 setLoading(false);
             });
     }
+    // Demo login without Firebase
+    const signInDemo = (email, pass) => {
+        const demoUser = demoUsers.find(demo => demo.email === email && demo.password === pass);
+        if (!demoUser) {
+            setError('Demo email or password is not correct.');
+            return Promise.reject(new Error('Demo email or password is not correct.'));
+        }
+        const demo = { email: demoUser.email, displayName: demoUser.displayName };
+        localStorage.setItem('hhcDemoUser', JSON.stringify(demo));
+        setUser(demo);
+        setError('');
+        setLoading(false);
+        return Promise.resolve(demo);
+    }
+    const isAdmin = adminEmails.includes(user?.email);
     const logOut = () => {
-        if (!auth) return;
+        localStorage.removeItem('hhcDemoUser');
+        if (!auth) { setUser({}); return; }
         setLoading(true);
         signOut(auth)
             .then(() => setUser({}))
@@ -58,12 +82,19 @@ const useFirebase = () => {
     const sendVerification = () => auth?.currentUser && sendEmailVerification(auth.currentUser);
 
     useEffect(() => {
+        // Demo user thakle age seta load hobe
+        const demo = localStorage.getItem('hhcDemoUser');
+        if (demo) {
+            setUser(JSON.parse(demo));
+            setLoading(false);
+            return;
+        }
         if (!auth) { setLoading(false); return; }
         const unsubscribe = onAuthStateChanged(auth, user => {
             if (user) {
                 setUser(user);
             }
-            else {
+            else if (!localStorage.getItem('hhcDemoUser')) {
                 setUser({});
             }
             setLoading(false);
@@ -79,6 +110,8 @@ const useFirebase = () => {
         error,
         signInGoogle,
         signInEmailPass,
+        signInDemo,
+        isAdmin,
         logOut,
         createUser,
         setUserFullName

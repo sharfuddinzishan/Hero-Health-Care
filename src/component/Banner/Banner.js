@@ -8,7 +8,7 @@ const Banner = () => {
             <section className="banner-section p-5">
                 <div className="row mt-5">
                     <div className="col-md-6">
-                        <img className="animated zoomIn img-fluid w-75" alt="" src="https://i.ibb.co/SBvyv1C/phone2.png" />
+                        <img loading="lazy" className="animated zoomIn img-fluid w-75" alt="" src="/images/phone2.png" />
                     </div>
                     <div className="col-md-6">
                         <div className="overflow-hidden">

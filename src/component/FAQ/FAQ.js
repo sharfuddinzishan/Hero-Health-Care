@@ -12,7 +12,7 @@ const FAQ = () => {
                     </div>
                     <div className="row">
                         <div className="col-md-3">
-                            <img src="https://gotodoctor.ca/wp-content/uploads/2021/05/illustration-1.svg" className="img-fluid"
+                            <img loading="lazy" src="/images/faq.svg" className="img-fluid"
                                 alt="" />
                         </div>
                         <div className="col-md-9">

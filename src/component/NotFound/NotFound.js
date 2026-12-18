@@ -16,7 +16,7 @@ const NotFound = () => {
                                 Page</button>
                         </div>
                         <div className="col-md-5">
-                            <img src="https://i.ibb.co/GJh6j8k/img-couch-2x.png"
+                            <img loading="lazy" src="/images/not-found.png"
                                 className="w-100 img-fluid" alt="" />
                         </div>
                     </div>

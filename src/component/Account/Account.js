@@ -55,7 +55,7 @@ function Account() {
                         </div>
                     </div>
                     <div className="col-lg-4">
-                        <img className="img-fluid pt-5" src="https://i.ibb.co/8Xmh7cd/image.png" alt="" />
+                        <img loading="lazy" className="img-fluid pt-5" src="/images/account.png" alt="" />
                     </div>
                 </div>
             </div>

@@ -9,7 +9,7 @@ const Team = (props) => {
         <>
             <div className="col">
                 <div className="card h-100">
-                    <img src={thumbPic} className="card-img-top img-fluid w-50 mx-auto p-2" alt="..." />
+                    <img loading="lazy" src={thumbPic} className="card-img-top img-fluid w-100 mx-auto p-2" style={{ height: "220px", objectFit: "cover" }} alt="..." />
                     <div className="card-body">
                         <small className="card-title">{name}</small><br />
                         <small className="text-center fw-bold d-inline-block mb-3">{role}</small>

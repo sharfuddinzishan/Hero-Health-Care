@@ -9,8 +9,8 @@ const Service = (props) => {
     return (
         <div className="col">
             <div className="card h-100">
-                <img src={serviceImg}
-                    className="card-img-top img-fluid w-50" alt="..." />
+                <img loading="lazy" src={serviceImg}
+                    className="card-img-top img-fluid w-100" style={{ height: "180px", objectFit: "cover" }} alt="..." />
                 <div className="card-body">
                     <h5 className="card-title text-capitalize">{title.toLowerCase()}</h5>
                     <p className="card-text fs-6">

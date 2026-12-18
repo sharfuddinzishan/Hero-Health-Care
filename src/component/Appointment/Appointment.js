@@ -1,54 +1,143 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useServices } from '../../Hooks/useServices';
+import useAuth from '../../Hooks/useAuth';
+
+// Country list for dropdown
+const countries = [
+    { name: 'Bangladesh', code: '+880' },
+    { name: 'India', code: '+91' },
+    { name: 'Pakistan', code: '+92' },
+    { name: 'Nepal', code: '+977' },
+    { name: 'Sri Lanka', code: '+94' },
+    { name: 'United Arab Emirates', code: '+971' },
+    { name: 'Saudi Arabia', code: '+966' },
+    { name: 'Qatar', code: '+974' },
+    { name: 'Kuwait', code: '+965' },
+    { name: 'Malaysia', code: '+60' },
+    { name: 'Singapore', code: '+65' },
+    { name: 'United Kingdom', code: '+44' },
+    { name: 'United States', code: '+1' },
+    { name: 'Canada', code: '+1' },
+    { name: 'Australia', code: '+61' },
+    { name: 'Others', code: '' }
+];
 
 const Appointment = () => {
+    const { user } = useAuth();
+    const [services] = useServices();
+    const [formData, setFormData] = useState({
+        name: user?.displayName || '',
+        email: user?.email || '',
+        phone: '',
+        country: 'Bangladesh',
+        department: '',
+        date: '',
+        message: ''
+    });
+    const [errors, setErrors] = useState({});
+    const [success, setSuccess] = useState('');
+
+    const handleInput = e => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+        setErrors({ ...errors, [e.target.name]: '' });
+        setSuccess('');
+    }
+
+    // Form check kore appointment save hobe
+    const handleAppointment = e => {
+        e.preventDefault();
+        const newErrors = {};
+        if (formData.name.trim().length < 4) newErrors.name = 'Please enter at least 4 chars';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'Please enter a valid email';
+        if (!/^[0-9+\-\s]{7,15}$/.test(formData.phone)) newErrors.phone = 'Please enter a valid phone number';
+        if (!formData.country) newErrors.country = 'Please select your country';
+        if (!formData.department) newErrors.department = 'Please select a service';
+        if (!formData.date) newErrors.date = 'Please select appointment date and time';
+        else if (new Date(formData.date) < new Date()) newErrors.date = 'Please select a future date and time';
+        setErrors(newErrors);
+        if (Object.keys(newErrors).length) return;
+
+        const countryCode = countries.find(country => country.name === formData.country)?.code || '';
+        const appointment = {
+            ...formData,
+            phone: countryCode && !formData.phone.startsWith('+') ? countryCode + formData.phone : formData.phone,
+            status: 'pending',
+            createdAt: new Date().toISOString()
+        };
+        const saved = JSON.parse(localStorage.getItem('hhcAppointments') || '[]');
+        saved.push(appointment);
+        localStorage.setItem('hhcAppointments', JSON.stringify(saved));
+        setSuccess('Appointment request successful! We will contact you soon to confirm.');
+        setFormData({ name: '', email: '', phone: '', country: 'Bangladesh', department: '', date: '', message: '' });
+    }
+
+    // Ajker date theke age select kora jabe na
+    const today = new Date();
+    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    const minDate = today.toISOString().slice(0, 16);
+
     return (
         <>
             <section className="appointment-section p-5">
                 <div className="container">
                     <h2 className="section-title lh-1 fs-1 pb-3 fw-normal text-center">Make an <b>Appointment</b> To Get Service</h2>
-                    <form action="" method="">
+                    {success && <div className="alert alert-success text-center" role="alert">{success}</div>}
+                    <form onSubmit={handleAppointment} noValidate>
                         <div className="row">
-                            <div className="col-md-4 form-group">
+                            <div className="col-12 col-md-4 form-group">
+                                <label htmlFor="name" className="form-label">Your Name</label>
                                 <input type="text" name="name" className="form-control" id="name" placeholder="Your Name"
-                                    data-rule="minlen:4" data-msg="Please enter at least 4 chars" />
-                                <div className="validate"></div>
+                                    value={formData.name} onChange={handleInput} required />
+                                {errors.name && <div className="text-danger fs-6">{errors.name}</div>}
                             </div>
-                            <div className="col-md-4 form-group mt-3 mt-md-0">
+                            <div className="col-12 col-md-4 form-group mt-3 mt-md-0">
+                                <label htmlFor="email" className="form-label">Your Email</label>
                                 <input type="email" className="form-control" name="email" id="email" placeholder="Your Email"
-                                    data-rule="email" data-msg="Please enter a valid email" />
-                                <div className="validate"></div>
+                                    value={formData.email} onChange={handleInput} required />
+                                {errors.email && <div className="text-danger fs-6">{errors.email}</div>}
                             </div>
-                            <div className="col-md-4 form-group mt-3 mt-md-0">
-                                <input type="tel" className="form-control" name="phone" id="phone" placeholder="Your Phone"
-                                    data-rule="minlen:4" data-msg="Please enter at least 4 chars" />
-                                <div className="validate"></div>
+                            <div className="col-12 col-md-4 form-group mt-3 mt-md-0">
+                                <label htmlFor="phone" className="form-label">Your Phone</label>
+                                <input type="tel" className="form-control" name="phone" id="phone" placeholder="01XXXXXXXXX"
+                                    value={formData.phone} onChange={handleInput} required />
+                                {errors.phone && <div className="text-danger fs-6">{errors.phone}</div>}
                             </div>
                         </div>
                         <div className="row">
-                            <div className="col-md-4 form-group mt-3">
-                                <input type="datetime" name="date" className="form-control datepicker" id="date"
-                                    placeholder="Appointment Date" data-rule="minlen:4"
-                                    data-msg="Please enter at least 4 chars" />
-                                <div className="validate"></div>
-                            </div>
-                            <div className="col-md-4 form-group mt-3">
-                                <select name="department" id="department" className="form-select">
-                                    <option value="">Select Services</option>
-                                    <option value="service1">Oxygen</option>
-                                    <option value="service2">Nursing for Home</option>
-                                    <option value="service3">Sample Collection</option>
-                                    <option value="service4">Order Ambulance</option>
-                                    <option value="service4">Medicine Supply</option>
-                                    <option value="service4">Acne</option>
-                                    <option value="service4">Others</option>
+                            <div className="col-12 col-md-4 form-group mt-3">
+                                <label htmlFor="country" className="form-label">Country</label>
+                                <select name="country" id="country" className="form-select"
+                                    value={formData.country} onChange={handleInput} required>
+                                    {countries.map(country =>
+                                        <option key={country.name} value={country.name}>
+                                            {country.name} {country.code && `(${country.code})`}
+                                        </option>)}
                                 </select>
-                                <div className="validate"></div>
+                                {errors.country && <div className="text-danger fs-6">{errors.country}</div>}
+                            </div>
+                            <div className="col-12 col-md-4 form-group mt-3">
+                                <label htmlFor="date" className="form-label">Appointment Date</label>
+                                <input type="datetime-local" name="date" className="form-control" id="date"
+                                    value={formData.date} onChange={handleInput} min={minDate} required />
+                                {errors.date && <div className="text-danger fs-6">{errors.date}</div>}
+                            </div>
+                            <div className="col-12 col-md-4 form-group mt-3">
+                                <label htmlFor="department" className="form-label">Select Services</label>
+                                <select name="department" id="department" className="form-select"
+                                    value={formData.department} onChange={handleInput} required>
+                                    <option value="">Select Services</option>
+                                    {services.map(service =>
+                                        <option key={service._id} value={service.title}>{service.title}</option>)}
+                                    <option value="Others">Others</option>
+                                </select>
+                                {errors.department && <div className="text-danger fs-6">{errors.department}</div>}
                             </div>
                         </div>
 
                         <div className="form-group mt-3">
-                            <textarea className="form-control" name="message" rows="5" placeholder="Message (Optional)"></textarea>
-                            <div className="validate"></div>
+                            <label htmlFor="message" className="form-label">Message (Optional)</label>
+                            <textarea className="form-control" name="message" id="message" rows="5" placeholder="Message (Optional)"
+                                value={formData.message} onChange={handleInput}></textarea>
                         </div>
                         <button className="mt-3 d-block mx-auto btn btn-lg btn-outline-secondary" type="submit">Request Service</button>
                     </form>

@@ -21,7 +21,7 @@ const ServiceDetails = () => {
                 <p className="text-muted text-center pb-5">{info}</p>
                 <div className="row">
                     <div className="col-md-4">
-                        <img className="img-fluid" src={serviceImage} alt="" /><br />
+                        <img loading="lazy" className="img-fluid" src={serviceImage} alt="" /><br />
                     </div>
                     <div className="col-md-8">
                         <h3 className="my-3">Service Description</h3>

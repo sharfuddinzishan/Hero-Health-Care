@@ -11,7 +11,7 @@ const Footer = () => {
                         <div className="row">
                             <div className="col-md-12 col-sm-12 col-xs-12">
                                 <div className="text-center mt-5">
-                                    <i className="fas fa-phone-alt fa-5x bx-tada mb-3"></i>
+                                    <i className="bx bxs-phone bx-lg bx-tada mb-3"></i>
                                     <span className="d-block fw-bold fs-4 lh-lg">if you are experiencing chest pain, shortness of
                                         breath or a life-threatening emergency, please call</span>
                                     <span className="d-block fw-bold display-3 lh-lg">9-1-1</span>
@@ -24,7 +24,7 @@ const Footer = () => {
                         <div className="row">
                             <div className="col-12 col-lg-4 mb-4 mb-lg-0">
                                 <a href="/" target="_blank" rel="noreferrer" className="d-inline-block mb-5">
-                                    <img src="https://i.ibb.co/HnBMB8F/hhc-logo.png"
+                                    <img loading="lazy" src="/images/hhc-logo.png"
                                         className="img-fluid" alt="footer-logo" width="220" />
                                 </a>
                                 <div className="mb-5 text-center text-lg-start">
@@ -36,11 +36,11 @@ const Footer = () => {
                                     <a className="me-2"
                                         href="/"
                                         target="_blank" rel="noreferrer">
-                                        <img src="https://meiracare.com/template/assets/images/app-store.webp"
+                                        <img loading="lazy" src="/images/app-store.webp"
                                             alt="App Store Download" width="100" />
                                     </a>
                                     <a href="/" target="_blank" rel="noreferrer">
-                                        <img src="https://meiracare.com/template/assets/images/google-play.webp"
+                                        <img loading="lazy" src="/images/google-play.webp"
                                             alt="Google Play Store Download" width="100" />
                                     </a>
                                 </div>
@@ -51,35 +51,35 @@ const Footer = () => {
                                     <li className="mb-2">
                                         <Link className="text-decoration-none text-light fs-6"
                                             to="/contact">
-                                            <i className='bx bx-right-arrow bx-spin'></i>
+                                            <i className='bx bx-right-arrow-alt bx-spin'></i>
                                             Contact
                                         </Link>
                                     </li>
                                     <li className="mb-2">
                                         <Link className="text-decoration-none text-light fs-6"
                                             to="/appointment">
-                                            <i className='bx bx-right-arrow bx-spin'></i>
+                                            <i className='bx bx-right-arrow-alt bx-spin'></i>
                                             Book Online Appointment
                                         </Link>
                                     </li>
                                     <li className="mb-2">
                                         <Link className="text-decoration-none text-light fs-6"
                                             to="/about">
-                                            <i className='bx bx-right-arrow bx-spin'></i>
+                                            <i className='bx bx-right-arrow-alt bx-spin'></i>
                                             About US
                                         </Link>
                                     </li>
                                     <li className="mb-2">
                                         <Link className="text-decoration-none text-light fs-6"
                                             to="/faq">
-                                            <i className='bx bx-right-arrow bx-spin'></i>
+                                            <i className='bx bx-right-arrow-alt bx-spin'></i>
                                             FAQ
                                         </Link>
                                     </li>
                                     <li className="mb-2">
                                         <Link className="text-decoration-none text-light fs-6"
                                             to="/doctors">
-                                            <i className='bx bx-right-arrow bx-spin'></i>
+                                            <i className='bx bx-right-arrow-alt bx-spin'></i>
                                             Our Doctors
                                         </Link>
                                     </li>
@@ -101,7 +101,7 @@ const Footer = () => {
                                         </a>
                                     </li>
                                     <li className="mb-2">
-                                        <a href="mailto:support@meiracare.com" className="text-decoration-none text-light fs-6">
+                                        <a href="mailto:info@hero-healthcare.com" className="text-decoration-none text-light fs-6">
                                             <i className='bx bx-mail-send bx-flip-horizontal bx-spin'></i>
                                             <span>info@hero-healthcare.com</span>
                                         </a>

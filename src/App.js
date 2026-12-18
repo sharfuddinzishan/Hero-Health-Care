@@ -16,6 +16,7 @@ import Contact from './component/Contact/Contact';
 import FAQ from './component/FAQ/FAQ';
 import ServiceDetails from './component/ServiceDetails/ServiceDetails';
 import Services from './component/Services/Services';
+import Dashboard from './component/Dashboard/Dashboard';
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
             <Route path="/services" element={<Services></Services>} />
             <Route path="/services/:serviceID" element={<PrivateRoute><ServiceDetails></ServiceDetails></PrivateRoute>} />
             <Route path="/appointment" element={<PrivateRoute><Appointment></Appointment></PrivateRoute>} />
+            <Route path="/dashboard" element={<PrivateRoute><Dashboard></Dashboard></PrivateRoute>} />
             <Route path="*" element={<NotFound></NotFound>} />
           </Routes>
           <Footer></Footer>

@@ -92,3 +92,65 @@ BUTTONS
 .section-title {
     color: #331f65;
 }
+
+/* Mobile responsive fix */
+html, body {
+    overflow-x: hidden;
+}
+img {
+    max-width: 100%;
+}
+.navbar-brand img {
+    width: 150px;
+    height: auto;
+}
+.contact iframe {
+    width: 100%;
+    min-height: 300px;
+    border: 0;
+}
+@media only screen and (max-width: 767px) {
+    body {
+        font-size: 16px;
+    }
+    section.p-5, .container.p-5, .p-5 {
+        padding: 2rem 1rem !important;
+    }
+    .fs-1 {
+        font-size: 1.8rem !important;
+    }
+    .display-3 {
+        font-size: 2.5rem !important;
+    }
+    .banner-section .row {
+        margin-top: 0 !important;
+        text-align: center;
+    }
+    .banner-section img {
+        width: 60% !important;
+        margin-bottom: 1rem;
+    }
+    .testimonial {
+        width: 100%;
+        height: auto;
+        min-height: 300px;
+    }
+    .testimonial-text {
+        font-size: 14px !important;
+    }
+    .single-aim {
+        height: auto;
+        min-height: 160px;
+    }
+    .navbar-brand img {
+        width: 120px;
+    }
+    .btn-lg {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+    }
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}

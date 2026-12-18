@@ -16,11 +16,11 @@ const Review = () => {
                                 <a className="me-2"
                                     href="https://apps.apple.com/ca/app/hero-health-clinic/id1549037621#?platform=iphone"
                                     target="_blank" rel="noreferrer">
-                                    <img src="https://i.ibb.co/R0WT1tW/app-store.webp"
+                                    <img loading="lazy" src="/images/app-store.webp"
                                         alt="App Store Download" width="100" />
                                 </a>
                                 <a href="https://play.google.com/store/apps/details?id=com.hhcare.app" target="_blank" rel="noreferrer">
-                                    <img src="https://i.ibb.co/1TKLTd0/google-play.webp"
+                                    <img loading="lazy" src="/images/google-play.webp"
                                         alt="Google Play Store Download" width="100" />
                                 </a>
                             </div>
@@ -32,7 +32,7 @@ const Review = () => {
                                         <div className="carousel-inner">
                                             <div className="carousel-item active">
                                                 <div className="testimonial card mx-auto overflow-hidden">
-                                                    <img src="https://i.ibb.co/PNpw8JY/testimonial-1.jpg" className="testimonial-img card-img-top img-fluid w-50"
+                                                    <img loading="lazy" src="/images/testimonial-1.jpg" className="testimonial-img card-img-top img-fluid w-50"
                                                         alt="..." />
                                                     <div className="card-body">
                                                         <p className="testimonial-text">
@@ -45,7 +45,7 @@ const Review = () => {
                                             </div>
                                             <div className="carousel-item">
                                                 <div className="testimonial card mx-auto overflow-hidden">
-                                                    <img src="https://i.ibb.co/4tX0PpQ/testimonial-2.jpg" className="testimonial-img card-img-top img-fluid"
+                                                    <img loading="lazy" src="/images/testimonial-2.jpg" className="testimonial-img card-img-top img-fluid"
                                                         alt="..." />
                                                     <div className="card-body">
                                                         <p className="testimonial-text">
@@ -58,7 +58,7 @@ const Review = () => {
                                             </div>
                                             <div className="carousel-item">
                                                 <div className="testimonial card mx-auto overflow-hidden">
-                                                    <img src="https://i.ibb.co/zrSfkxL/testimonial-3.jpg" className="testimonial-img card-img-top img-fluid"
+                                                    <img loading="lazy" src="/images/testimonial-3.jpg" className="testimonial-img card-img-top img-fluid"
                                                         alt="..." />
                                                     <div className="card-body">
                                                         <p className="testimonial-text">

@@ -17,7 +17,7 @@ const OurSolutions = () => {
                 <div className="row gy-3">
                     <div className="col-12 col-md-4">
                         <div className="card h-100">
-                            <img src="https://images.ctfassets.net/l3v9j0ltz3yi/6IZi7Gizd9qAnfAYRIkNzB/6d8e0472f0eb8fa20c5d6a2e25cf9b38/image6.jpg"
+                            <img loading="lazy" src="/images/solution-1.jpg"
                                 className="card-img-top w-100 h-25" alt="..." />
                             <div className="card-body">
                                 <h5 className="card-title fw-bold fs-6">Deliver virtual care for consumers</h5>
@@ -34,7 +34,7 @@ const OurSolutions = () => {
                     </div>
                     <div className="col-12 col-md-4">
                         <div className="card h-100">
-                            <img src="https://images.ctfassets.net/l3v9j0ltz3yi/7lInRAMPoxQQ5HySLyM3Dh/bee3e2589583ef8fb01f285915c10989/image1.jpg"
+                            <img loading="lazy" src="/images/solution-2.jpg"
                                 className="card-img-top  w-100 h-25" alt="..." />
                             <div className="card-body">
                                 <h5 className="card-title fw-bold fs-6">Enable virtual care for clinicians</h5>
@@ -52,7 +52,7 @@ const OurSolutions = () => {
                     </div>
                     <div className="col-12 col-md-4">
                         <div className="card h-100">
-                            <img src="https://images.ctfassets.net/l3v9j0ltz3yi/3QATTSMFQzs4IbsN3wmL7A/ac250db6fae77c37a672d3a8b4103206/image2.jpg"
+                            <img loading="lazy" src="/images/solution-3.jpg"
                                 className="card-img-top w-100 h-25" alt="..." />
                             <div className="card-body">
                                 <h5 className="card-title fw-bold fs-6">Empower healthier lives</h5>

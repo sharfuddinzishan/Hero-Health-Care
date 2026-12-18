@@ -4,7 +4,7 @@ import useAuth from './../../Hooks/useAuth';
 
 const Login = () => {
     // Retrieved firebase methos, state from custom hook
-    const { signInGoogle, signInEmailPass, error, setError } = useAuth();
+    const { signInGoogle, signInEmailPass, signInDemo, error, setError } = useAuth();
     const [mail, setMail] = useState();
     const [password, setPassword] = useState();
     const location = useLocation();
@@ -32,8 +32,28 @@ const Login = () => {
     }
 
     // Handle login form with given password and email 
+    // Demo login button
+    const handleDemoLogin = (demoEmail) => {
+        signInDemo(demoEmail, '123456')
+            .then(() => {
+                setError('');
+                history(demoEmail === 'admin@herohealthcare.com' ? '/dashboard' : redirect_uri);
+            })
+            .catch(error => setError(error.message))
+    }
+
     const handleLoginForm = (e) => {
         e.preventDefault();
+        // Demo account hole Firebase charai login hobe
+        if (mail === 'admin@herohealthcare.com' || mail === 'user@herohealthcare.com') {
+            signInDemo(mail, password)
+                .then(() => {
+                    setError('');
+                    history(mail === 'admin@herohealthcare.com' ? '/dashboard' : redirect_uri);
+                })
+                .catch(error => setError(error.message))
+            return;
+        }
         signInEmailPass(mail, password)
             .then(() => {
                 setError('');
@@ -52,15 +72,26 @@ const Login = () => {
                 <form onSubmit={handleLoginForm}>
                     <div className="mb-3">
                         <label className="form-label">Email address</label>
-                        <input onBlur={handleInput} type="email" className="form-control" />
+                        <input onBlur={handleInput} type="email" className="form-control" required />
                     </div>
                     <div className="mb-3">
                         <label className="form-label">Password</label>
-                        <input onBlur={handleInput} type="password" className="form-control" />
+                        <input onBlur={handleInput} type="password" className="form-control" required />
                     </div>
                     <button type="submit" className="btn btn-primary">Login</button>
                 </form>
                 <button onClick={handleGoogleLogin} className="d-block mx-auto mt-3 btn btn-primary">Google Login</button>
+
+                {/* Demo Account */}
+                <div className="card mx-auto mt-4 p-3 text-center" style={{ maxWidth: '450px' }}>
+                    <h5>Demo Account</h5>
+                    <p className="mb-1"><b>Demo Admin:</b> admin@herohealthcare.com / 123456</p>
+                    <p className="mb-3"><b>Demo User:</b> user@herohealthcare.com / 123456</p>
+                    <div className="d-flex flex-column flex-sm-row justify-content-center gap-2">
+                        <button type="button" onClick={() => handleDemoLogin('admin@herohealthcare.com')} className="btn btn-success">Demo Admin Login</button>
+                        <button type="button" onClick={() => handleDemoLogin('user@herohealthcare.com')} className="btn btn-info">Demo User Login</button>
+                    </div>
+                </div>
             </div>
         </>
     );

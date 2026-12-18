@@ -19,17 +19,17 @@ const About = () => {
                         <ul className="nav justify-content-end social-medie">
                             <li className="px-2">
                                 <a href="https://www.facebook.com/hhcare" target="_blank" rel="noreferrer">
-                                    <i className="fa fa-facebook"> </i>
+                                    <i className="bx bxl-facebook-circle"> </i>
                                 </a>
                             </li>
                             <li className="px-2">
                                 <a href="https://www.twitter.com/hhcare" target="_blank" rel="noreferrer">
-                                    <i className="fa fa-twitter"> </i>
+                                    <i className="bx bxl-twitter"> </i>
                                 </a>
                             </li>
                             <li className="px-2">
                                 <a href="https://www.linkedin.com/hhcare" target="_blank" rel="noreferrer">
-                                    <i className="fa fa-linkedin"> </i>
+                                    <i className="bx bxl-linkedin"> </i>
                                 </a>
                             </li>
 
@@ -57,13 +57,13 @@ const About = () => {
                             </div>
                         </div>
                         <div className="col-md-6">
-                            <img className="img-fluid"
-                                src="https://i.ibb.co/Db9F2G3/Group-770-449x456.png" alt="" />
+                            <img loading="lazy" className="img-fluid"
+                                src="/images/about-1.png" alt="" />
                         </div>
                         <hr className="my-3" />
                         <div className="col-md-6">
-                            <img className="img-fluid"
-                                src="https://i.ibb.co/T8ynxjV/Group-707-528x430.png" alt="" />
+                            <img loading="lazy" className="img-fluid"
+                                src="/images/about-2.png" alt="" />
                         </div>
                         <div className="col-md-6">
                             <div className="p-3">

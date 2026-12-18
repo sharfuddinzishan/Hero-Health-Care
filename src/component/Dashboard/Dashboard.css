@@ -1,0 +1,8 @@
+/* Dashboard Section */
+.dashboard-section {
+    background-color: #E7DFDD;
+}
+.dashboard-section .card img {
+    height: 180px;
+    object-fit: cover;
+}
