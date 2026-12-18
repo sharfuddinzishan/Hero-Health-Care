@@ -59,6 +59,13 @@ const Register = () => {
                     </div>
                     <button type="submit" className="btn btn-primary">Submit</button>
                 </form>
+
+                {/* Demo Account Info */}
+                <div className="card mx-auto mt-4 p-3 text-center" style={{ maxWidth: '450px' }}>
+                    <h5>Demo Account</h5>
+                    <p className="mb-1"><b>Demo Admin:</b> admin@herohealthcare.com / 123456</p>
+                    <p className="mb-0"><b>Demo User:</b> user@herohealthcare.com / 123456</p>
+                </div>
             </div>
         </>
     );

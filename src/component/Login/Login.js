@@ -31,17 +31,7 @@ const Login = () => {
             })
     }
 
-    // Handle login form with given password and email 
-    // Demo login button
-    const handleDemoLogin = (demoEmail) => {
-        signInDemo(demoEmail, '123456')
-            .then(() => {
-                setError('');
-                history(demoEmail === 'admin@herohealthcare.com' ? '/dashboard' : redirect_uri);
-            })
-            .catch(error => setError(error.message))
-    }
-
+    // Handle login form with given password and email
     const handleLoginForm = (e) => {
         e.preventDefault();
         // Demo account hole Firebase charai login hobe
@@ -82,15 +72,11 @@ const Login = () => {
                 </form>
                 <button onClick={handleGoogleLogin} className="d-block mx-auto mt-3 btn btn-primary">Google Login</button>
 
-                {/* Demo Account */}
+                {/* Demo Account Info */}
                 <div className="card mx-auto mt-4 p-3 text-center" style={{ maxWidth: '450px' }}>
                     <h5>Demo Account</h5>
                     <p className="mb-1"><b>Demo Admin:</b> admin@herohealthcare.com / 123456</p>
-                    <p className="mb-3"><b>Demo User:</b> user@herohealthcare.com / 123456</p>
-                    <div className="d-flex flex-column flex-sm-row justify-content-center gap-2">
-                        <button type="button" onClick={() => handleDemoLogin('admin@herohealthcare.com')} className="btn btn-success">Demo Admin Login</button>
-                        <button type="button" onClick={() => handleDemoLogin('user@herohealthcare.com')} className="btn btn-info">Demo User Login</button>
-                    </div>
+                    <p className="mb-0"><b>Demo User:</b> user@herohealthcare.com / 123456</p>
                 </div>
             </div>
         </>
