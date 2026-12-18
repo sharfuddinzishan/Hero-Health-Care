@@ -1,5 +1,6 @@
 import './App.css';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './component/Header/Header';
 import NotFound from './component/NotFound/NotFound';
 import Footer from './component/Footer/Footer';
@@ -18,11 +19,28 @@ import ServiceDetails from './component/ServiceDetails/ServiceDetails';
 import Services from './component/Services/Services';
 import Dashboard from './component/Dashboard/Dashboard';
 
+// Page change hole scroll ekdom upore jabe
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const element = document.querySelector(hash);
+      if (element) {
+        element.scrollIntoView();
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
+
 function App() {
   return (
     <>
       <AuthProvider>
         <BrowserRouter>
+          <ScrollToTop></ScrollToTop>
           <Header></Header>
           <Routes>
             <Route path="/" element={<Home></Home>} />
